@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Global styles
+   Tailwind handles most styling inside the components.
+   This file only holds things Tailwind can't express easily:
+   keyframe animations, hover glow, gradients, etc.
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  background: #05070d;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+main,
+footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* ---------- Background glow blobs (Background.tsx) ---------- */
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.3;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.a1 { width: 45vw; height: 45vw; background: #4f46e5; top: -12%; left: -10%; }
+.a2 { width: 38vw; height: 38vw; background: #9333ea; top: 30%; right: -12%; animation-delay: -6s; }
+.a3 { width: 35vw; height: 35vw; background: #0ea5e9; bottom: -10%; left: 25%; animation-delay: -12s; opacity: 0.18; }
+@keyframes drift { to { transform: translate(10vw, 8vh) scale(1.25); } }
+
+/* ---------- Small shared keyframes ---------- */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes word-in { from { opacity: 0; transform: translateY(50px) rotate(4deg); } to { opacity: 1; transform: none; } }
+@keyframes gradient-slide { to { background-position: 300% 0; } }
+@keyframes float { 50% { transform: translateY(-18px) rotate(5deg); } }
+@keyframes bounce-x { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+@keyframes packet { from { left: 0; opacity: 0; } 20%, 80% { opacity: 1; } to { left: calc(100% - 6px); opacity: 0; } }
+@keyframes intro-name { from { opacity: 0; letter-spacing: 0.6em; filter: blur(8px); } to { opacity: 1; letter-spacing: 0.12em; filter: none; } }
+
+/* Text that fades/slides in (hero subtitle, buttons...) */
+.word {
+  opacity: 0;
+  animation: word-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-play-state: paused; /* waits until the intro finishes */
+}
+.go .word { animation-play-state: running; }
+
+/* Animated gradient text */
+.gradient-text {
+  display: inline-block;
+  background: linear-gradient(90deg, #818cf8, #c084fc, #38bdf8, #818cf8);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-slide 6s linear infinite;
+}
+
+/* ---------- Cards: glow that follows the mouse (Card.tsx) ---------- */
+.sp {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 1.25rem;
+  transition: border-color 0.3s, transform 0.15s;
+}
+.sp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(129, 140, 248, 0.2), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.sp:hover { border-color: rgba(129, 140, 248, 0.5); }
+.sp:hover::before { opacity: 1; }
+.sp-open { overflow: visible; } /* lets tooltips escape the card */
+
+/* ---------- Buttons & chips ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-sm { padding: 0.5rem 1.2rem; }
+.btn-primary { background: linear-gradient(90deg, #6366f1, #a855f7); }
+.btn-primary:hover { box-shadow: 0 0 30px rgba(129, 140, 248, 0.5); }
+.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.04); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.chip {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+/* ---------- Form inputs ---------- */
+input,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 0.75rem;
+  padding: 0.8rem 1rem;
+  outline: none;
+  color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus,
+textarea:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+}
+
+/* ---------- Header nav links ---------- */
+.nav-link { padding: 0.45rem 0.8rem; border-radius: 999px; font-size: 0.85rem; color: #94a3b8; transition: all 0.3s; }
+.nav-link:hover { color: #fff; }
+.nav-link.active { background: rgba(129, 140, 248, 0.2); color: #fff; }
+
+/* ---------- Marquee (Marquee.tsx) ----------
+   Pure CSS animation. Nothing in JavaScript touches it,
+   so scrolling the page can never speed it up or slow it down. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee linear infinite;
+}
+.marquee-track.reverse { animation-direction: reverse; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Pipeline nodes (DevOps.tsx) ---------- */
+.node {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0b1020;
+  border-radius: 0.75rem;
+  cursor: default;
+  transition: all 0.4s;
+}
+.node:hover,
+.node.on {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.45);
+  transform: scale(1.06);
+}
+.tip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+  width: 13rem;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #cbd5e1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 30;
+}
+.node:hover .tip { opacity: 1; }
+.link-line { position: relative; display: block; height: 2px; margin: 0 3px; background: rgba(255, 255, 255, 0.14); }
+.link-line::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #818cf8;
+  box-shadow: 0 0 8px #818cf8;
+  animation: packet 1.6s linear infinite;
+}
+
+/* ---------- Architecture diagram text (Architecture.tsx) ---------- */
+.arch-title { fill: #fff; font: 600 11.5px Inter, system-ui, sans-serif; }
+.arch-sub { fill: #94a3b8; font: 9.5px Inter, system-ui, sans-serif; }
+.arch-box { fill: #0b1020; stroke: rgba(255, 255, 255, 0.16); transition: all 0.3s; }
+.arch-node { cursor: default; }
+.arch-node:hover .arch-box { stroke: #818cf8; fill: #16193a; filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.5)); }
+.arch-zone { fill: #94a3b8; font: 600 10.5px Inter, system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+.arch-label { fill: #94a3b8; font: 9.5px Inter, system-ui, sans-serif; }
+
+/* ---------- Scroll reveal (Reveal.tsx) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  filter: blur(6px);
+  transition: opacity 0.8s, transform 0.8s, filter 0.8s;
+}
+.reveal.in { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Section headings: letters fly in (SectionHeading.tsx) ---------- */
+.heading h2 { perspective: 700px; }
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(70px) rotateX(-80deg);
+  filter: blur(8px);
+  transition: opacity 0.8s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s;
+  transition-delay: calc(var(--i) * 0.035s);
+}
+.heading.in .letter { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Experience timeline (Experience.tsx) ---------- */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, 0.1); }
+
+/* ---------- Big outlined keyword text (KeywordBands.tsx) ---------- */
+.keyword {
+  white-space: nowrap;
+  width: max-content;
+  font-size: clamp(4rem, 11vw, 10rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28);
+  color: transparent;
+  transition: color 0.4s;
+}
+.keyword:hover { color: rgba(129, 140, 248, 0.25); }
+.keyword.purple { -webkit-text-stroke-color: rgba(168, 85, 247, 0.5); }
+
+/* ---------- Intro screen + page entrance (Intro.tsx / Hero.tsx) ---------- */
+.intro-panel { transition: transform 1.1s cubic-bezier(0.8, 0, 0.2, 1); }
+.intro-name {
+  white-space: nowrap;
+  opacity: 0;
+  animation: intro-name 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
+  background: linear-gradient(90deg, #818cf8, #c084fc, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(90px) rotateX(-90deg) scale(0.5);
+  filter: blur(14px);
+  transition: opacity 0.9s, transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.9s;
+  transition-delay: calc(0.25s + var(--i) * 0.07s);
+}
+.go .hero-letter { opacity: 1; transform: none; filter: none; }
+.go .hero-letter:hover { transform: translateY(-10px) rotate(-3deg) scale(1.08); transition: transform 0.3s; transition-delay: 0s; }
+.hero-photo img { transform: scale(1.3); filter: blur(24px); transition: transform 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s, filter 2s 0.3s; }
+.go .hero-photo img { transform: none; filter: none; }
+.floating-logo { scale: 0; rotate: -120deg; transition: scale 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) var(--bd, 1.6s), rotate 1.1s var(--bd, 1.6s); }
+.go .floating-logo { scale: 1; rotate: 0deg; }
+.site-header { translate: 0 -160%; transition: translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 1.3s; }
+.go .site-header { translate: 0 0; }
+
+/* ---------- Custom cursor (CustomCursor.tsx) ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 200;
+  mix-blend-mode: difference;
+  background: #fff;
+}
+.cursor-dot { width: 8px; height: 8px; }
+.cursor-ring { width: 38px; height: 38px; background: none; border: 1.5px solid #fff; transition: scale 0.3s; }
+.cursor-ring.big { scale: 1.9; }
+@media (hover: none) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ---------- Respect "reduce motion" setting ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal, .word, .letter, .hero-letter, .intro-name { opacity: 1; transform: none; filter: none; }
+}
