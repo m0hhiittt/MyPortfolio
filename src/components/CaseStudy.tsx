@@ -51,6 +51,8 @@ export default function CaseStudy() {
             key={current.image} /* new key = fade-in animation replays on every change */
             src={screens[current.image]}
             alt={current.title}
+            loading="lazy"
+            decoding="async"
             className="w-full cursor-zoom-in"
             style={{ animation: 'fade .3s' }}
             onClick={() => setZoomed(true)}
@@ -65,6 +67,8 @@ export default function CaseStudy() {
               data-thumb
               src={screens[shot.image]}
               alt={shot.title}
+              loading="lazy"
+              decoding="async"
               onClick={() => setIndex(i)}
               className={`aspect-video cursor-pointer rounded-lg border-2 object-cover object-top transition ${
                 i === index ? 'border-accent' : 'border-white/10 opacity-60 hover:opacity-100'

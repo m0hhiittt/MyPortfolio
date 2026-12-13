@@ -19,7 +19,7 @@ export default function Projects() {
               <Reveal key={project.title} delay={i * 0.15} className="h-full">
                 <Card tilt className="group h-full">
                   <div className="overflow-hidden">
-                    <img src={image} alt={project.title} className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-110" />
+                    <img src={image} alt={project.title} loading="lazy" decoding="async" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-110" />
                   </div>
                   <div className="space-y-4 p-6">
                     <h3 className="text-xl font-semibold">{project.title}</h3>

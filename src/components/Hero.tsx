@@ -35,6 +35,8 @@ export default function Hero() {
         <img
           src={photo}
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="absolute bottom-0 right-0 h-full w-full object-contain object-[75%_bottom] opacity-30 md:object-right-bottom md:opacity-55"
           style={{
             WebkitMaskImage: 'linear-gradient(to left,#000 40%,transparent 100%)',

@@ -14,6 +14,7 @@ import Hero from './components/Hero'
 import Intro from './components/Intro'
 import KeywordBands from './components/KeywordBands'
 import Projects from './components/Projects'
+import Reveal from './components/Reveal'
 import ScrollProgress from './components/ScrollProgress'
 import Stats from './components/Stats'
 import TechStack from './components/TechStack'
@@ -45,18 +46,18 @@ export default function App() {
 
       <main>
         <Hero />
-        <Stats />
-        <TechStack />
-        <FeaturedProject />
-        <Architecture />
-        <KeywordBands />
-        <Experience />
-        <Projects />
-        <DevOps />
-        <Contact />
+        <Reveal><Stats /></Reveal>
+        <Reveal><TechStack /></Reveal>
+        <Reveal><FeaturedProject /></Reveal>
+        <Reveal><Architecture /></Reveal>
+        <Reveal><KeywordBands /></Reveal>
+        <Reveal><Experience /></Reveal>
+        <Reveal><Projects /></Reveal>
+        <Reveal><DevOps /></Reveal>
+        <Reveal><Contact /></Reveal>
       </main>
 
-      <Footer />
+      <Reveal><Footer /></Reveal>
       <BackToTop />
     </div>
   )
