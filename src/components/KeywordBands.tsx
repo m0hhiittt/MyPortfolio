@@ -9,14 +9,23 @@ export default function KeywordBands() {
   const [progress, setProgress] = useState(0) // 0 = just entered the screen, 1 = left it
 
   useEffect(() => {
+    let raf = 0
     const update = () => {
-      const box = ref.current!.getBoundingClientRect()
-      const p = (window.innerHeight - box.top) / (window.innerHeight + box.height)
-      setProgress(Math.max(0, Math.min(1, p)))
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const element = ref.current
+        if (!element) return
+        const box = element.getBoundingClientRect()
+        const p = (window.innerHeight - box.top) / (window.innerHeight + box.height)
+        setProgress(Math.max(0, Math.min(1, p)))
+      })
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', update)
+    }
   }, [])
 
   return (

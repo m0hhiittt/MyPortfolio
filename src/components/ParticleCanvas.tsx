@@ -7,6 +7,9 @@ export default function ParticleCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
+    // Skip the continuously repainting canvas on touch devices.
+    if (window.matchMedia('(hover: none)').matches) return
+
     const canvas = canvasRef.current!
     const ctx = canvas.getContext('2d')!
     const dpr = Math.min(window.devicePixelRatio || 1, 2) // sharper on retina screens

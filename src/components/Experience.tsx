@@ -8,14 +8,23 @@ export default function Experience() {
   const [fill, setFill] = useState(0) // how much of the vertical line is coloured (0 to 1)
 
   useEffect(() => {
+    let raf = 0
     const update = () => {
-      const box = timelineRef.current!.getBoundingClientRect()
-      const p = (window.innerHeight * 0.65 - box.top) / box.height
-      setFill(Math.max(0, Math.min(1, p)))
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const timeline = timelineRef.current
+        if (!timeline) return
+        const box = timeline.getBoundingClientRect()
+        const p = (window.innerHeight * 0.65 - box.top) / box.height
+        setFill(Math.max(0, Math.min(1, p)))
+      })
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', update)
+    }
   }, [])
 
   return (

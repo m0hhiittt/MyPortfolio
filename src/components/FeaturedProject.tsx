@@ -29,7 +29,7 @@ export default function FeaturedProject() {
           <Card tilt className="p-2">
             <WindowDots />
             <div className="overflow-hidden rounded-xl">
-              <img src={transcribe} alt="TranscribeVideo application" className="block h-auto w-full rounded-xl object-contain" />
+              <img src={transcribe} alt="TranscribeVideo application" loading="lazy" decoding="async" className="block h-auto w-full rounded-xl object-contain" />
             </div>
           </Card>
         </Reveal>
